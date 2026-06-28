@@ -1,0 +1,1 @@
+"""BankInsight analytics module."""

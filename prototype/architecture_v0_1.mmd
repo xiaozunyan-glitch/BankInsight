@@ -1,0 +1,13 @@
+flowchart TD
+    A[Data Sources\nPDF / Excel / Public Data] --> B[Data Standard Layer]
+    B --> C[Indicator Engine]
+    C --> D1[Time Series Engine]
+    C --> D2[Peer Benchmark Engine]
+    C --> D3[Attribution Engine]
+    C --> D4[Forecast Engine]
+    D1 --> E[AI Insight Engine]
+    D2 --> E
+    D3 --> E
+    D4 --> E
+    E --> F[Management Report]
+    E --> G[Dashboard]

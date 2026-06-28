@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BankInsight Prototype v0.1</title>
+  <style>
+    body { margin:0; font-family: Arial, 'Microsoft YaHei', sans-serif; background:#f4f6f8; color:#1f2937; }
+    .app { display:grid; grid-template-columns:240px 1fr; min-height:100vh; }
+    .sidebar { background:#0f172a; color:#fff; padding:24px 18px; }
+    .logo { font-size:24px; font-weight:700; margin-bottom:6px; }
+    .tagline { color:#94a3b8; font-size:12px; margin-bottom:30px; line-height:1.5; }
+    .nav-item { padding:12px 14px; border-radius:10px; margin:8px 0; color:#cbd5e1; }
+    .nav-item.active { background:#2563eb; color:#fff; }
+    .main { padding:24px 28px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; }
+    .title h1 { margin:0; font-size:26px; }
+    .title p { margin:8px 0 0; color:#6b7280; }
+    .filters { display:flex; gap:10px; }
+    .filter { background:#fff; padding:10px 14px; border-radius:10px; box-shadow:0 1px 3px rgba(0,0,0,.08); font-size:14px; }
+    .grid { display:grid; gap:16px; }
+    .kpis { grid-template-columns:repeat(5,1fr); margin-bottom:16px; }
+    .card { background:#fff; border-radius:16px; padding:18px; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+    .kpi-title { color:#64748b; font-size:13px; }
+    .kpi-value { font-size:28px; font-weight:700; margin:10px 0 4px; }
+    .kpi-change.up { color:#16a34a; } .kpi-change.down { color:#dc2626; }
+    .layout { grid-template-columns:2fr 1.2fr; }
+    .section-title { font-weight:700; margin-bottom:12px; font-size:16px; }
+    .chart { height:220px; border-radius:12px; background:linear-gradient(180deg,#eff6ff,#fff); position:relative; overflow:hidden; border:1px solid #e5e7eb; }
+    .line { position:absolute; left:30px; right:30px; top:40px; bottom:40px; }
+    svg { width:100%; height:100%; }
+    .bars { display:flex; align-items:end; gap:14px; height:200px; padding:16px 12px 0; }
+    .bar { flex:1; background:#dbeafe; border-radius:8px 8px 0 0; position:relative; }
+    .bar.highlight { background:#2563eb; }
+    .bar span { position:absolute; bottom:-24px; left:50%; transform:translateX(-50%); font-size:12px; color:#64748b; }
+    .two-col { grid-template-columns:1.2fr 1fr; margin-top:16px; }
+    .driver { display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px solid #eef2f7; font-size:14px; }
+    .driver:last-child { border-bottom:none; }
+    .positive { color:#16a34a; font-weight:700; } .negative { color:#dc2626; font-weight:700; }
+    .report-box { background:#f8fafc; border:1px solid #e5e7eb; border-radius:12px; padding:14px; line-height:1.7; font-size:14px; }
+    .flow { display:flex; gap:10px; align-items:center; margin-top:16px; }
+    .flow-node { background:#eef2ff; color:#3730a3; padding:10px 12px; border-radius:10px; font-size:13px; font-weight:600; }
+    .arrow { color:#94a3b8; font-weight:700; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">BankInsight</div>
+      <div class="tagline">AI驱动的银行经营分析与预测决策平台</div>
+      <div class="nav-item active">管理驾驶舱</div>
+      <div class="nav-item">时间序列分析</div>
+      <div class="nav-item">同业对标</div>
+      <div class="nav-item">归因分析</div>
+      <div class="nav-item">指标预测</div>
+      <div class="nav-item">AI经营报告</div>
+      <div class="nav-item">数据管理</div>
+    </aside>
+    <main class="main">
+      <div class="topbar">
+        <div class="title">
+          <h1>经营分析总览</h1>
+          <p>以 ROE / NIM / NII 为核心，联动趋势、同业、归因、预测与自动报告。</p>
+        </div>
+        <div class="filters">
+          <div class="filter">银行：招商银行</div>
+          <div class="filter">期间：2025 FY</div>
+          <div class="filter">同业组：股份制银行</div>
+        </div>
+      </div>
+
+      <section class="grid kpis">
+        <div class="card"><div class="kpi-title">ROE</div><div class="kpi-value">14.2%</div><div class="kpi-change down">同比 -0.6pct</div></div>
+        <div class="card"><div class="kpi-title">NIM</div><div class="kpi-value">1.86%</div><div class="kpi-change down">同比 -12bp</div></div>
+        <div class="card"><div class="kpi-title">NII</div><div class="kpi-value">2,145亿</div><div class="kpi-change down">同比 -3.1%</div></div>
+        <div class="card"><div class="kpi-title">成本收入比</div><div class="kpi-value">32.8%</div><div class="kpi-change up">同比 +0.9pct</div></div>
+        <div class="card"><div class="kpi-title">2026E ROE</div><div class="kpi-value">14.5%</div><div class="kpi-change up">预测 +0.3pct</div></div>
+      </section>
+
+      <section class="grid layout">
+        <div class="card">
+          <div class="section-title">关键指标时间序列</div>
+          <div class="chart">
+            <div class="line">
+              <svg viewBox="0 0 600 180" preserveAspectRatio="none">
+                <polyline points="0,120 90,105 180,80 270,95 360,75 450,90 600,60" fill="none" stroke="#2563eb" stroke-width="5" />
+                <polyline points="0,150 90,130 180,125 270,110 360,112 450,100 600,95" fill="none" stroke="#94a3b8" stroke-width="4" stroke-dasharray="8 8" />
+              </svg>
+            </div>
+          </div>
+          <div class="flow">
+            <div class="flow-node">历史趋势</div><div class="arrow">→</div>
+            <div class="flow-node">同比/环比</div><div class="arrow">→</div>
+            <div class="flow-node">拐点识别</div><div class="arrow">→</div>
+            <div class="flow-node">预测区间</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-title">同业对标排名：NIM</div>
+          <div class="bars">
+            <div class="bar" style="height:58%"><span>A行</span></div>
+            <div class="bar highlight" style="height:72%"><span>本行</span></div>
+            <div class="bar" style="height:82%"><span>B行</span></div>
+            <div class="bar" style="height:64%"><span>C行</span></div>
+            <div class="bar" style="height:76%"><span>D行</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid two-col">
+        <div class="card">
+          <div class="section-title">NIM / ROE 驱动归因</div>
+          <div class="driver"><span>贷款收益率下降</span><span class="negative">-5bp</span></div>
+          <div class="driver"><span>投资收益率下降</span><span class="negative">-2bp</span></div>
+          <div class="driver"><span>存款成本改善</span><span class="positive">+3bp</span></div>
+          <div class="driver"><span>同业负债成本上升</span><span class="negative">-4bp</span></div>
+          <div class="driver"><span>资产结构优化</span><span class="positive">+2bp</span></div>
+        </div>
+        <div class="card">
+          <div class="section-title">AI经营分析摘要</div>
+          <div class="report-box">
+            本期 ROE 小幅回落，主要受 NIM 收窄和非息收入增长放缓影响。NIM 下降的核心驱动来自贷款收益率下行及同业负债成本抬升，但存款成本改善和资产结构优化形成部分对冲。预测显示，在基准情景下，若存款成本继续下行且信用成本保持稳定，2026 年 ROE 有望温和修复。
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
